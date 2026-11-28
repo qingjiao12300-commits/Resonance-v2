@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.font-serif-d { font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; width: 100%; }
+body {
+  /* 晨雾：暖米白打底，极淡的蜜桃 / 晨光金 / 雾青晕染，绝不偏紫、绝不变暗 */
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(255, 214, 165, 0.55), rgba(255, 214, 165, 0) 60%),
+    radial-gradient(900px 650px at -10% 32%, rgba(190, 220, 205, 0.42), rgba(190, 220, 205, 0) 60%),
+    radial-gradient(1000px 800px at 50% 115%, rgba(250, 225, 190, 0.50), rgba(250, 225, 190, 0) 62%),
+    linear-gradient(180deg, #faf7f1 0%, #f5f0e8 55%, #f0e9dd 100%);
+  background-attachment: fixed;
+  color: #2e2a26;
+}
+.overflow-y-auto::-webkit-scrollbar { width: 0px; background: transparent; }
+.safe-area-pb { padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { transition-property: color, background-color, border-color, opacity, transform; transition-timing-function: ease-out; transition-duration: 150ms; }
+textarea:focus { outline: none; }
+button:focus-visible { outline: 2px solid #c99327; outline-offset: 2px; }
+@keyframes golden-shimmer { 0% { transform: translateX(-100%) rotate(45deg); opacity: 0; } 30% { opacity: 0.5; } 60% { opacity: 0.5; } 100% { transform: translateX(200%) rotate(45deg); opacity: 0; } }
+@keyframes golden-breath { 0%, 100% { box-shadow: 0 14px 34px rgba(160, 120, 40, 0.12), 0 0 18px rgba(245, 200, 107, 0.18); border-color: rgba(233, 185, 90, 0.55); } 50% { box-shadow: 0 20px 48px rgba(160, 120, 40, 0.18), 0 0 38px rgba(245, 200, 107, 0.38); border-color: rgba(233, 185, 90, 0.9); } }
+.golden-card-effect { position: relative; overflow: hidden; animation: golden-breath 5s ease-in-out infinite; }
+.golden-card-effect::after { content: ''; position: absolute; top: -100%; left: -100%; width: 300%; height: 300%; background: linear-gradient(to right, transparent, rgba(233, 185, 90, 0.06), rgba(233, 185, 90, 0.18), rgba(233, 185, 90, 0.06), transparent); transform: rotate(45deg); animation: golden-shimmer 8s linear infinite; pointer-events: none; z-index: 1; }
+@keyframes float-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.float-in { animation: float-in .6s cubic-bezier(.22,1,.36,1) both; }
+
+/* ===== Liquid Glass · 晨雾白玻璃（iOS 风格） ===== */
+.glass {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(255,255,255,0.42) 45%, rgba(255,255,255,0.58));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.85);
+  box-shadow: 0 18px 40px rgba(93,74,47,0.10), 0 2px 8px rgba(93,74,47,0.05), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(120,100,70,0.06);
+}
+.glass::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0) 38%);
+}
+.glass-gold {
+  /* 晨光透过磨砂玻璃：浅金发光，而不是深金色块 */
+  background: linear-gradient(135deg, rgba(255,226,160,0.72), rgba(255,240,205,0.45) 45%, rgba(255,232,175,0.60));
+  border: 1px solid rgba(233,185,90,0.70);
+  box-shadow: 0 18px 44px rgba(160,120,40,0.14), 0 0 34px rgba(245,200,107,0.28), inset 0 1px 0 rgba(255,250,230,0.95), inset 0 -1px 0 rgba(200,150,50,0.12);
+}
+.glass-nav {
+  background: linear-gradient(135deg, rgba(255,255,255,0.78), rgba(255,255,255,0.55));
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255,255,255,0.90);
+  box-shadow: 0 16px 40px rgba(93,74,47,0.14), 0 2px 8px rgba(93,74,47,0.06), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+.press { transition: transform .35s cubic-bezier(.34,1.56,.64,1), background-color .2s, color .2s, box-shadow .3s; }
+.press:active { transform: scale(0.94); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-nav { background: rgba(255,255,255,0.96); }
+  .glass-gold { background: rgba(255,238,200,0.96); }
+}
+.ambient-orb { position: absolute; border-radius: 9999px; filter: blur(70px); pointer-events: none; }
