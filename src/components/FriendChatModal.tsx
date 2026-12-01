@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useDiaryStore } from '../store/useDiaryStore';
-import { X, Send, User, Archive, Sparkles, Heart } from 'lucide-react';
+import { X, Send, User, Archive, Heart } from 'lucide-react';
 
 interface Message {
   role: 'user' | 'friend';
@@ -32,7 +32,7 @@ const generateFriendResponse = (userMessage: string): string => {
 
 export const FriendChatModal: React.FC<FriendChatModalProps> = ({ friend, onClose }) => {
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'friend', content: `嘿，我是「${friend.name}」，很高兴因为「${friend.tag}」和你产生共振。` }
+    { role: 'friend', content: `嗨，我是「${friend.name}」。之前那条「${friend.tag}」是你写的吧？我看到的时候停了一下。` }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -138,7 +138,7 @@ export const FriendChatModal: React.FC<FriendChatModalProps> = ({ friend, onClos
           {userMessageCount > 0 && (
             <button
               onClick={handleArchive}
-              className="w-full mb-4 flex items-center justify-center gap-2 py-3.5 text-[#4a3505] bg-gradient-to-r from-[#e9b558] to-[#d9a441] hover:from-[#f0c268] hover:to-[#e3aa3c] rounded-2xl transition-all text-sm font-semibold shadow-lg shadow-[#d9a441]/25 transform active:scale-[0.98]"
+              className="w-full mb-4 flex items-center justify-center gap-2 py-3.5 text-[#4a3505] bg-stone-800 hover:bg-stone-700 rounded-2xl transition-all text-sm font-semibold shadow-lg shadow-[#d9a441]/25 transform active:scale-[0.98]"
             >
               <Archive size={18} />
               <span>将对话归档为日记</span>

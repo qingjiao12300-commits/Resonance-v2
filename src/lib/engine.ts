@@ -146,19 +146,19 @@ export function explainResonance(analysis: EmotionAnalysis, card: DiaryEcho, s: 
     const label: Record<EmotionCategory, string> = { VOID: '同一种深夜的空', BURNOUT: '同一种被掏空的累', SPARK: '同一种藏不住的开心', CRUSH: '同一种小心翼翼的心动', MAZE: '同一种站在路口的迷茫', MIRROR: '同一种平静的日常' };
     return label[analysis.category];
   }
-  if (s.complementary) return '频率不同，但刚好能给你一点光';
-  return '在茫茫人海里，频率轻轻碰了一下';
+  if (s.complementary) return '心情不太一样，但可能刚好能陪你一会儿';
+  return '有点像，又说不上来哪儿像';
 }
 
-/** 今夜频率：按日期确定性轮换的每日提示 */
+/** 今夜频率：按日期确定性轮换的每日提示（大白话，带具体钩子，不抒情） */
 export const DAILY_PROMPTS = [
-  '今晚的城市，哪里还亮着灯？',
-  '写一句你今天没说出口的话。',
-  '此刻离你最近的声音是什么？',
-  '今天有没有一个瞬间，想留给某个人看？',
-  '如果今晚的频率有颜色，它是什么？',
-  '写下今天最狼狈、也最真实的一刻。',
-  '你上一次发呆，是在想什么？',
+  '今天有没有哪一瞬间，你想找个人说一句，但最后没说？',
+  '晚饭吃的什么？一个人吃的，还是有人陪？',
+  '今天出门，路上有没有什么跟平时不一样的？',
+  '今天谁让你有点不爽？说出来，不用说得好听。',
+  '下班路上，你脑子里一直在转的那件事是什么？',
+  '今天有没有一小会儿，你觉得还挺好的？哪一会儿？',
+  '手机相册里今天最新那张照片，是什么？',
 ];
 export function todayPrompt(date = new Date()): string {
   const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);

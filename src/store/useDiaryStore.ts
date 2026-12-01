@@ -161,7 +161,7 @@ const findMatchingEchoes = (content: string, entryId: string, analysis: EmotionA
       ? `因为你们都提到了「${sharedImagery[0]}」`
       : past.category === analysis.category
         ? '和今天同一种心情'
-        : '频率轻轻碰了一下';
+        : '有点像，又说不上来哪儿像';
     return { entry, score, reason };
   }).filter((s) => s.score > 0.12).sort((a, b) => b.score - a.score);
 
@@ -255,7 +255,7 @@ export const useDiaryStore = create<DiaryState>()(persist((set, get) => ({
     }));
 
     if (isRainMatch && state.hasMetFateUser) {
-      const golden = { ...toResonanceMatch(USER_K_ENTRIES.entryB, entryId, true), resonancePercent: 99, reason: '几天前你们在同一个频率上，今天又遇见了', category: 'SCRIPT' };
+      const golden = { ...toResonanceMatch(USER_K_ENTRIES.entryB, entryId, true), resonancePercent: 99, reason: '前几天你也写过差不多的，今天又碰上了', category: 'SCRIPT' };
       newFeed = [golden, ...newFeed.slice(0, 4)];
     } else if (isTiredMatch && !state.hasMetFateUser) {
       const a = { ...toResonanceMatch(USER_K_ENTRIES.entryA, entryId, true), resonancePercent: 96, reason: explainResonance(analysis, USER_K_ENTRIES.entryA, scoreCard(analysis, USER_K_ENTRIES.entryA)), category: 'SCRIPT' };
@@ -264,7 +264,7 @@ export const useDiaryStore = create<DiaryState>()(persist((set, get) => ({
       try { localStorage.setItem('hasMetFateUser', 'true'); } catch { /* noop */ }
     } else if (fateFromScorer && newFeed.length > 0) {
       // 评分触发的宿命重逢：把最高分同频卡点亮为金色重逢
-      newFeed = newFeed.map((m, i) => i === 0 ? { ...m, isReencounter: true, reason: '几天前你也是这种心情——这是你们的第二次同频' } : m);
+      newFeed = newFeed.map((m, i) => i === 0 ? { ...m, isReencounter: true, reason: '前几天你也是这种心情，今天又写到了' } : m);
     }
 
     const ownPast = state.entries.filter((e) => e.id !== entryId);

@@ -11,12 +11,10 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body, #root { height: 100%; width: 100%; }
 body {
-  /* 晨雾：暖米白打底，极淡的蜜桃 / 晨光金 / 雾青晕染，绝不偏紫、绝不变暗 */
+  /* 去模板化：基本平涂的暖米白，只在顶部（页眉后方）留一团极淡的蜜桃色 */
   background:
-    radial-gradient(1100px 700px at 85% -10%, rgba(255, 214, 165, 0.55), rgba(255, 214, 165, 0) 60%),
-    radial-gradient(900px 650px at -10% 32%, rgba(190, 220, 205, 0.42), rgba(190, 220, 205, 0) 60%),
-    radial-gradient(1000px 800px at 50% 115%, rgba(250, 225, 190, 0.50), rgba(250, 225, 190, 0) 62%),
-    linear-gradient(180deg, #faf7f1 0%, #f5f0e8 55%, #f0e9dd 100%);
+    radial-gradient(900px 460px at 50% -8%, rgba(255, 214, 165, 0.32), rgba(255, 214, 165, 0) 60%),
+    #f8f4ed;
   background-attachment: fixed;
   color: #2e2a26;
 }

@@ -22,13 +22,14 @@ interface QuickChatState {
   };
 }
 
-// 自动回复内容库（Demo演示用）
+// 自动回复内容库：写得像真人打字，短、有点笨拙，别像心理咨询师
 const AUTO_REPLIES = [
-  '我也有过同样的感受，你不是一个人。',
-  '谢谢你的分享，很高兴在这里遇见你。',
-  '这种感觉我懂，有些事只有经历过的人才明白。',
-  '嗯，有时候文字比说话更容易表达心情。',
-  '能在这里相遇，也是一种缘分吧。',
+  '我也是。上周有一天我也这样，回家路上一直没说话。',
+  '嗯…我懂一点。说不太清，反正看到你这条，我停了一下。',
+  '哈哈我前两天刚因为这个烦过，原来不止我一个。',
+  '抱抱就不说了，太假。就…我也这样过，真的。',
+  '刚洗完澡才看到，回晚了，不好意思。你这条写得挺真的。',
+  '在呢。刚下班，脑子还有点木。你说的那个我特别有感觉。',
 ];
 
 // Mock好友列表数据
@@ -193,12 +194,12 @@ export const ResonancePage: React.FC = () => {
   if (resonanceFeed.length === 0) {
     return (
       <div className="h-full flex flex-col items-center justify-center p-8 bg-transparent">
-        <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-6 animate-pulse">
-          <Zap className="text-amber-500" size={32} />
+        <div className="w-16 h-16 bg-stone-900/[0.05] rounded-full flex items-center justify-center mb-6">
+          <Users className="text-stone-400" size={30} />
         </div>
-        <h3 className="text-neutral-800 font-medium text-lg mb-2">开启共振之旅</h3>
-        <p className="text-neutral-400 text-center text-sm max-w-[200px] leading-relaxed">
-          写下此刻的心情，让灵魂在茫茫人海中相遇
+        <h3 className="text-neutral-800 font-medium text-lg mb-2">这儿还没有人</h3>
+        <p className="text-neutral-400 text-center text-sm max-w-[220px] leading-relaxed">
+          先去「此刻」写一句，写完回来，这里就有人了。
         </p>
       </div>
     );
@@ -235,8 +236,8 @@ export const ResonancePage: React.FC = () => {
                 className="flex items-center gap-4 p-4 bg-neutral-50 rounded-2xl hover:bg-neutral-100 transition-colors cursor-pointer active:scale-[0.98]"
               >
                 <div className="relative">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center">
-                    <span className="text-amber-600 font-medium text-sm">{friend.name[0]}</span>
+                  <div className="w-12 h-12 rounded-full bg-stone-900/[0.06] flex items-center justify-center">
+                    <span className="text-stone-600 font-medium text-sm">{friend.name[0]}</span>
                   </div>
                   {friend.online && (
                     <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-white rounded-full" />
@@ -279,9 +280,6 @@ export const ResonancePage: React.FC = () => {
           </div>
         </div>
       )}
-      {/* Blurred background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#fdf9f1]/70 via-transparent to-[#f7ead2]/60" />
-      
       {/* Feed indicator */}
       <div className="absolute top-6 left-0 right-0 flex justify-center gap-1.5 z-10">
         {resonanceFeed.map((_, idx) => (
@@ -353,16 +351,16 @@ export const ResonancePage: React.FC = () => {
               </p>
               {typeof currentCard.resonancePercent === 'number' && (
                 <div className="mt-4 flex flex-col items-center gap-1.5">
-                  <span className={`text-xs font-semibold px-3 py-1 rounded-full ${currentCard.isReencounter ? 'bg-[#e9b558] text-[#4a3505]' : 'bg-white/70 text-[#a97e1f] border border-[#d9a441]/40'}`}>共振 {currentCard.resonancePercent}%</span>
+                  <span className={`text-xs font-semibold px-3 py-1 rounded-full ${currentCard.isReencounter ? 'bg-[#e9b558] text-[#4a3505]' : 'bg-white/70 text-stone-600 border border-stone-900/10'}`}>共振 {currentCard.resonancePercent}%</span>
                   {currentCard.reason && <span className="text-[11px] text-stone-500">{currentCard.reason}</span>}
                 </div>
               )}
               <button
                 onClick={(e) => { e.stopPropagation(); toggleCollect(currentCard.visualTag); }}
-                className="mt-3 flex items-center gap-1.5 text-[11px] text-stone-500 hover:text-[#a97e1f] transition-colors"
+                className="mt-3 flex items-center gap-1.5 text-[11px] text-stone-500 hover:text-stone-800 transition-colors"
                 aria-label="收藏这个意象"
               >
-                {collectedImagery.includes(currentCard.visualTag) ? <><BookmarkCheck size={13} className="text-[#c99327]" /> 已收入意象册</> : <><Bookmark size={13} /> 收藏意象</>}
+                {collectedImagery.includes(currentCard.visualTag) ? <><BookmarkCheck size={13} className="text-stone-700" /> 已收起来</> : <><Bookmark size={13} /> 收起来</>}
               </button>
             </div>
 
@@ -492,8 +490,8 @@ export const ResonancePage: React.FC = () => {
                       className={`flex ${msg.fromMe ? 'justify-end' : 'justify-start'}`}
                     >
                       <div className={`max-w-[80%] px-4 py-3 rounded-2xl ${
-                        msg.fromMe 
-                          ? 'bg-[#e9b558]/85 text-[#3d2c04] rounded-br-sm' 
+                        msg.fromMe
+                          ? 'bg-stone-800 text-white rounded-br-sm'
                           : 'bg-white/80 text-stone-700 border border-white/80 shadow-sm rounded-bl-sm'
                       }`}>
                         <p className="text-sm leading-relaxed">{msg.text}</p>
@@ -520,7 +518,7 @@ export const ResonancePage: React.FC = () => {
                   <div className="mb-4 animate-in slide-in-from-bottom-5 duration-500">
                     <button
                       onClick={() => handleAddFriend(currentCard.id)}
-                      className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-[#e9b558] to-[#d9a441] hover:from-[#f0c268] hover:to-[#e3aa3c] text-[#4a3505] rounded-2xl transition-all duration-300 shadow-lg shadow-[#d9a441]/30"
+                      className="w-full flex items-center justify-center gap-2 py-3 bg-stone-800 hover:bg-stone-700 text-white rounded-2xl transition-all duration-300 shadow-lg"
                     >
                       <UserPlus size={18} />
                       <span className="font-medium">加为好友，继续聊天</span>
@@ -557,7 +555,7 @@ export const ResonancePage: React.FC = () => {
                     disabled={!inputMessage.trim() || cardChatState.hasSent}
                     className={`p-3 rounded-2xl transition-all duration-300 ${
                       inputMessage.trim() && !cardChatState.hasSent
-                        ? 'bg-[#e9b558] text-[#4a3505] hover:bg-[#f0c268]' 
+                        ? 'bg-stone-800 text-white hover:bg-stone-700'
                         : 'bg-stone-900/5 text-stone-300 cursor-not-allowed'
                     }`}
                   >

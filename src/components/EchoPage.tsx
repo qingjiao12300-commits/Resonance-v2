@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useDiaryStore } from '../store/useDiaryStore';
-import { X, ChevronDown, ChevronUp, Clock, Sparkles, Maximize2 } from 'lucide-react';
+import { X, ChevronDown, ChevronUp, Clock, Maximize2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
 
@@ -69,12 +69,12 @@ export const EchoPage: React.FC = () => {
   if (echoFeed.length === 0) {
     return (
       <div className="h-full flex flex-col items-center justify-center p-8 bg-transparent">
-        <div className="w-16 h-16 glass rounded-full rounded-full flex items-center justify-center mb-6 animate-pulse">
-          <Clock className="text-[#c99327]" size={32} />
+        <div className="w-16 h-16 glass rounded-full flex items-center justify-center mb-6">
+          <Clock className="text-stone-400" size={30} />
         </div>
-        <h3 className="text-stone-800 font-medium text-lg mb-2">听见过去的回响</h3>
-        <p className="text-stone-500 text-center text-sm max-w-[200px] leading-relaxed">
-          记录当下的瞬间，让曾经的你与现在的你在此重逢
+        <h3 className="text-stone-800 font-medium text-lg mb-2">还没有以前的记录</h3>
+        <p className="text-stone-500 text-center text-sm max-w-[220px] leading-relaxed">
+          先写几天，过一阵子，你以前写的东西会自己出现在这里。
         </p>
       </div>
     );
@@ -97,17 +97,14 @@ export const EchoPage: React.FC = () => {
       onMouseDown={(e) => onStart(e.clientY)}
       onMouseUp={(e) => onEnd(e.clientY)}
     >
-      {/* Blurred background - Unified with ResonancePage */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#fdf9f1]/70 via-transparent to-[#f7ead2]/60" />
-      
-      {/* Feed indicator - Unified with ResonancePage */}
+      {/* Feed indicator */}
       <div className="absolute top-6 left-0 right-0 flex justify-center gap-1.5 z-10">
         {echoFeed.map((_, idx) => (
           <div 
             key={idx} 
             className={`h-1 rounded-full transition-all duration-300 ${
-              idx === currentIndex 
-                ? 'w-6 bg-[#d9a441]' 
+              idx === currentIndex
+                ? 'w-6 bg-stone-600'
                 : 'w-1 bg-stone-900/15'
             }`}
           />
@@ -210,8 +207,8 @@ export const EchoPage: React.FC = () => {
           {/* Main Content Area */}
           <div className="flex-1 flex items-center justify-center p-6 overflow-hidden">
             <div className="max-w-md w-full animate-in slide-in-from-bottom-10 duration-700 delay-150 fill-mode-backwards">
-              <div className="flex items-center gap-2 text-[#a97e1f] mb-8 justify-center">
-                <Clock size={16} className="fill-[#d9a441]" />
+              <div className="flex items-center gap-2 text-stone-500 mb-8 justify-center">
+                <Clock size={16} />
                 <span className="text-xs font-bold uppercase tracking-[0.2em]">
                   {format(selectedEcho.matchedEntry.timestamp, 'yyyy年MM月dd日', { locale: zhCN })}
                 </span>
@@ -227,12 +224,6 @@ export const EchoPage: React.FC = () => {
                 <p className="text-stone-400 text-xs text-center font-mono tracking-widest uppercase">
                   {selectedEcho.summary}
                 </p>
-                
-                <div className="pt-12 flex justify-center">
-                  <p className="text-stone-400 text-[10px] tracking-[0.3em] uppercase">
-                    那时的你，和现在的你，是同一个人吗？
-                  </p>
-                </div>
               </div>
             </div>
           </div>
